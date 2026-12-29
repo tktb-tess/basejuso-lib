@@ -34,3 +34,4 @@ jobs:
       - name: Dry run
         run: |
           pnpm stage publish --dry-run
+          pnpm pack --dry-run
