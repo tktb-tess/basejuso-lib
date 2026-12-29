@@ -4,6 +4,11 @@ const BITS_PER_CHAR = 14;
 const BITS_PER_BYTE = 8;
 const BITS_PER_CHAR_SHORT = 6;
 
+/**
+ * Encode a binary data into basejuso
+ * @param bin
+ * @returns
+ */
 export function toBasejuso(bin: Uint8Array) {
   let u14 = 0;
   let u14Count = 0;
@@ -18,7 +23,7 @@ export function toBasejuso(bin: Uint8Array) {
       u14Count++;
 
       if (u14Count === BITS_PER_CHAR) {
-        const letr = table[BITS_PER_CHAR].at(u14);
+        const letr = table[BITS_PER_CHAR][u14];
         if (letr == null) {
           throw Error('unexpected');
         }
@@ -33,18 +38,25 @@ export function toBasejuso(bin: Uint8Array) {
   // 残り
   // 同じ長さの文字列になり判別できなくなる事を防ぐために、文字セットを変える
   if (u14Count > 0) {
-    const bits = u14Count < BITS_PER_BYTE ? BITS_PER_CHAR_SHORT : BITS_PER_CHAR;
+    const bits: BitLength = u14Count < BITS_PER_BYTE ? BITS_PER_CHAR_SHORT : BITS_PER_CHAR;
     u14 = u14 << (bits - u14Count);
-    const letr = table[bits].at(u14);
+
+    const letr = table[bits][u14];
     if (letr == null) {
       throw Error('unexpected');
     }
+
     str += letr;
   }
 
   return str;
 }
 
+/**
+ * Decodes basejuso into a binary data
+ * @param basejuso
+ * @returns
+ */
 export function fromBasejuso(basejuso: string) {
   const table = getDTable();
   let u8 = 0;

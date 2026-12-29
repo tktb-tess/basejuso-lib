@@ -22,5 +22,5 @@
     "noPropertyAccessFromIndexSignature": true,
     "exactOptionalPropertyTypes": true
   },
-  "include": ["src", "test", "vite.config.ts"]
+  "include": ["src", "tests", "vite.config.ts"]
 }
