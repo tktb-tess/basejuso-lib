@@ -32,8 +32,5 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Build
-        run: pnpm run build
-
-      - name: Publish
-        run: pnpm publish --provenance
+      - name: Stage to publish
+        run: pnpm stage publish --provenance
