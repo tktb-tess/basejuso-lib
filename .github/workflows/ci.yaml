@@ -31,7 +31,6 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Build
+      - name: Dry run
         run: |
-          pnpm run build
-          pnpm pack --dry-run
+          pnpm stage publish --dry-run
