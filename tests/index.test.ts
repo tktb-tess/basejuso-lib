@@ -1,6 +1,8 @@
-import { expect, test } from "vite-plus/test";
-import { fn } from "../src/index.ts";
+import { test } from 'vite-plus/test';
+import { toBasejuso, fromBasejuso } from '../src/index.ts';
 
-test("fn", () => {
-  expect(fn()).toBe("Hello, Vite+!");
+test('encode correctly', (ctx) => {
+  const sample = crypto.getRandomValues(new Uint8Array(1024));
+  const encoded = toBasejuso(sample);
+  ctx.expect(sample).toStrictEqual(fromBasejuso(encoded));
 });

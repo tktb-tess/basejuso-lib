@@ -1,38 +1,44 @@
 {
-  "name": "basejuso-lib",
-  "version": "0.0.0",
-  "description": "A starter for creating a TypeScript package.",
-  "homepage": "https://github.com/author/library#readme",
+  "name": "@tktb-tess/basejuso-lib",
+  "version": "0.1.0-alpha.0",
+  "description": "Cursed UTF16-friendly encoding format",
+  "homepage": "https://github.com/tktb-tess/basejuso-lib/blob/main/README.md",
   "bugs": {
-    "url": "https://github.com/author/library/issues"
+    "url": "https://github.com/tktb-tess/basejuso-lib/issues"
   },
   "license": "MIT",
-  "author": "Author Name <author.name@mail.com>",
+  "author": "Tessyrrhaqt",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/author/library.git"
+    "url": "https://github.com/tktb-tess/basejuso-lib.git"
   },
   "files": [
     "dist"
   ],
   "type": "module",
+  "browser": "./dist/iife/index.iife.js",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "vp pack",
+    "build:esm": "vp pack",
+    "build:iife": "AKN_BUILD_FORMAT=iife vp pack",
+    "build": "pnpm run build:esm && pnpm run build:iife",
     "dev": "vp pack --watch",
     "test": "vp test",
     "check": "vp check",
     "prepublishOnly": "vp run build"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "typescript": "^7.0.2",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
     "vite-plus": "catalog:"
   },
   "devEngines": {
