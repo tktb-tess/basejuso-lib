@@ -19,7 +19,10 @@ export function toBasejuso(bin: Uint8Array) {
 
       if (u14Count === BITS_PER_CHAR) {
         const letr = table[BITS_PER_CHAR].at(u14);
-        if (letr == null) throw TypeError('unexpected');
+        if (letr == null) {
+          throw Error('unexpected');
+        }
+
         str += letr;
         u14 = 0;
         u14Count = 0;
@@ -34,7 +37,7 @@ export function toBasejuso(bin: Uint8Array) {
     u14 = u14 << (bits - u14Count);
     const letr = table[bits].at(u14);
     if (letr == null) {
-      throw TypeError('unexpected');
+      throw Error('unexpected');
     }
     str += letr;
   }
@@ -62,8 +65,9 @@ export function fromBasejuso(basejuso: string) {
       const u6 = table[BITS_PER_CHAR_SHORT][letr];
 
       if (u6 == null) {
-        throw TypeError('unexpected');
+        throw Error('unexpected');
       }
+
       length = BITS_PER_CHAR_SHORT;
       u14or6 = u6;
     }
