@@ -1,6 +1,6 @@
 {
   "name": "@tktb-tess/basejuso",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cursed UTF-16-friendly encoding format",
   "homepage": "https://github.com/tktb-tess/basejuso-lib/blob/main/README.md",
   "bugs": {
