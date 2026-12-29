@@ -33,4 +33,5 @@ jobs:
 
       - name: Build
         run: |
+          pnpm run build
           pnpm pack --dry-run
